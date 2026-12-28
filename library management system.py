@@ -75,9 +75,9 @@ def return_book(books):
 
 #Prevent Duplicate id
 
-def add_book(books):
+def duplicate_book(books):
 
-    book_id=int(input("Enter thr book id:"))
+    book_id=int(input("Enter the book id:"))
 
     found=False
     for book in books:
@@ -137,7 +137,7 @@ def display_issued_book(books):
 
     for book in books:
         if book["Status"]=="Issued":
-            (book)
+            print(book)
             found = True
 
     if found==False:
@@ -163,18 +163,18 @@ def count_Available_and_Issued_book(books):
 
 #Display issued books details
 
-def display_Issued_book_Details(books):
+def display_issued_book_Details(books):
      
            
      found = False
      for book in books:
             if book["Status"]=="Issued":
-               print("book id:",book["book_id"])
-               print("book name:",book["book_name"])
-               print("student name:",book["student_name"])
-               print("roll number:",book["roll_no"])
+               print("book ID:",book["book_id"])
+               print("book Name:",book["book_name"])
+               print("Student Name:",book["student_name"])
+               print("Roll_Number:",book["roll_no"])
                print("-----------------------------")
-            found = True
+               found = True
     
     
      if not found:
@@ -191,13 +191,14 @@ def main():
         print("3. Search for a book")
         print("4. Issue book")
         print("5. Return a book")
-        print("6. Delete book")
-        print("7. Search Book by Name")
-        print("8. Display Available Books")
-        print("9. Display Issued Books")
-        print("10.Count Total Books")
-        print("11.Count Available and Issued Books")
-        print("12. Display Issued Book Details")
+        print("6. Duplicate book")
+        print("7. Delete book")
+        print("8. Search book by name")
+        print("9. Display Available Books")
+        print("10. Display Issued Books")
+        print("11.Count Total Books")
+        print("12.Count Available and Issued Books")
+        print("13. Display Issued Book Details")
 
 
 
@@ -205,7 +206,7 @@ def main():
         match choice:
 
             case 1:
-                for i in range(3):
+                for i in range(5):
                     print(f"\nEnter details of book {i+1}")
                     add_book(books)
             case 2:
@@ -217,7 +218,7 @@ def main():
             case 5:
                 return_book(books)
             case 6:
-                add_book(books)
+                duplicate_book(books)
             case 7:
                 delete_book(books)
             case 8:
@@ -232,7 +233,7 @@ def main():
             case 12:
                  count_Available_and_Issued_book(books) 
             case 13:
-                display_Issued_book_Details(books)
+                display_issued_book_Details(books) 
             case 14: 
                 print("Thank you for using library management system")
 
